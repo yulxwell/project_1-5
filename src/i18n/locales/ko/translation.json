@@ -1,0 +1,111 @@
+{
+    "dashboard": {
+        "title": "글로벌 ETF 대시보드",
+        "market_status": "시장 현황",
+        "market_us": "미국 시장",
+        "market_kr": "국내 시장",
+        "usEtf": "미국 ETF",
+        "krEtf": "한국 ETF",
+        "desc": "전 세계 주요 시장의 ETF 성과를 한눈에 비교하고 시뮬레이션해 보세요.",
+        "direction": "방향",
+        "leverage": "레버리지",
+        "inverse": "인버스",
+        "simulation": "복리 시뮬레이션",
+        "us_market": "미국 시장 (US)",
+        "kr_market": "한국 시장 (KR)",
+        "investment_calc": "투자 계산기",
+        "calc_desc": "투자 원금과 수익률을 입력하여 미래 자산의 성장 가치를 미리 확인해 보세요.",
+        "tax_exempt": "비과세 혜택",
+        "tax_exempt_desc": "이자 소득세(15.4%) 면제 적용",
+        "after_tax_earnings": "세후 예상 수령액",
+        "total_tax": "예상 이자 소득세",
+        "base_growth": "기본 성장",
+        "reinvest_bonus": "재투자 추가 수익"
+    },
+    "etfTable": {
+        "assetInfo": "종목 정보",
+        "stats": "주요 지표",
+        "trend": "가격 추이",
+        "search": "종목 검색 (심볼 또는 이름)",
+        "filters": {
+            "market": "시장",
+            "direction": "방향",
+            "leverage": "레버리지",
+            "theme": "테마",
+            "inverse": "인버스",
+            "long": "롱"
+        },
+        "columns": {
+            "symbol": "심볼",
+            "name": "종목명",
+            "price": "현재가",
+            "yield": "배당수익률",
+            "ytd": "YTD 수익률"
+        }
+    },
+    "savings_calc": {
+        "tab_name": "적금(적립식)",
+        "title": "적금(적립식) 시뮬레이션",
+        "monthly_contribution": "월 적립액",
+        "interest_rate": "예상 수익률 (%)",
+        "period": "투자 기간 (년)",
+        "total_principal": "총 투자 원금",
+        "total_interest": "누적 수익금",
+        "final_value": "최종 예상 자산"
+    },
+    "deposit_calc": {
+        "tab_name": "예금(거치식)",
+        "title": "예금(거치식) 시뮬레이션",
+        "initial_investment": "초기 투자금",
+        "interest_rate": "예상 수익률 (%)",
+        "period": "예치 기간 (년)",
+        "total_principal": "투자 원금",
+        "total_interest": "누적 수익금",
+        "final_value": "최종 예상 자산"
+    },
+    "dividend_calc": {
+        "tab_name": "배당 재투자",
+        "title": "배당 재투자 시뮬레이터",
+        "initial_investment": "초기 투자금",
+        "monthly_add": "월 추가 적립액",
+        "div_yield": "연 배당률 (%)",
+        "growth_rate": "주가 상승률 (%)",
+        "period": "투자 기간 (년)",
+        "reinvest": "배당금 재투자",
+        "reinvest_desc": "세후 배당금을 즉시 수량 가산",
+        "total_principal": "누적 투자 원금",
+        "total_dividend": "누적 세후 배당금",
+        "final_value": "최종 예상 자산",
+        "graph_label": "예상 총 자산",
+        "disclaimer": "* 본 시뮬레이션은 매월 세후 배당금을 즉시 재투자하거나 현금화하는 것을 전제로 합니다. 실제 투자 결과는 시장 상황에 따라 달라질 수 있으며, 주가 상승률과 배당률은 매년 일정하다고 가정합니다."
+    },
+    "etf_page": {
+        "back": "목록으로 돌아가기",
+        "top_holdings": "주요 구성 종목",
+        "performance": "성과 분석",
+        "info": "기본 정보",
+        "loading": "데이터 로드 중...",
+        "current_price": "현재가",
+        "ytd_return": "YTD 수익률",
+        "price_trend": "가격 추이",
+        "holdings": "구성 종목",
+        "weight_desc": "자산 비중 순"
+    },
+    "market_index": {
+        "kospi": "코스피",
+        "kosdaq": "코스닥",
+        "night_futures": "야간 선물",
+        "status_open": "장중",
+        "status_closed": "장종료",
+        "status_waiting": "대기중"
+    },
+    "chart": {
+        "candle": "캔들",
+        "line": "라인",
+        "volume": "거래량"
+    },
+    "common": {
+        "total": "총",
+        "unit_ea": "개"
+    }
+}

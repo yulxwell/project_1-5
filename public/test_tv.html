@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>TradingView Test</title>
+    <script type="text/javascript" src="https://s3.tradingview.com/tv.js"></script>
+</head>
+
+<body>
+    <div id="tv_krx_069500" style="width: 400px; height: 300px;"></div>
+    <div id="tv_krx_0000j0" style="width: 400px; height: 300px;"></div>
+    <div id="tv_spy" style="width: 400px; height: 300px;"></div>
+
+    <script type="text/javascript">
+        new window.TradingView.widget({
+            "autosize": true,
+            "symbol": "KRX:069500", // KODEX 200
+            "interval": "D",
+            "timezone": "Etc/UTC",
+            "theme": "light",
+            "style": "2",
+            "locale": "en",
+            "container_id": "tv_krx_069500"
+        });
+
+        new window.TradingView.widget({
+            "autosize": true,
+            "symbol": "KRX:0000J0", // PLUS Hanwha (if supported)
+            "interval": "D",
+            "timezone": "Etc/UTC",
+            "theme": "light",
+            "style": "2",
+            "locale": "en",
+            "container_id": "tv_krx_0000j0"
+        });
+
+        new window.TradingView.widget({
+            "autosize": true,
+            "symbol": "SPY", // US ETF
+            "interval": "D",
+            "timezone": "Etc/UTC",
+            "theme": "light",
+            "style": "2",
+            "locale": "en",
+            "container_id": "tv_spy"
+        });
+    </script>
+</body>
+
+</html>

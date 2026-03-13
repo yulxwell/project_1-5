@@ -1,0 +1,60 @@
+{
+    "dashboard": {
+        "title": "Global ETF Dashboard",
+        "market_status": "Market Status",
+        "market_us": "US Market",
+        "market_kr": "KR Market",
+        "usEtf": "US ETFs",
+        "krEtf": "KR ETFs",
+        "desc": "Compare and simulate ETF performance across global markets at a glance.",
+        "direction": "Direction",
+        "leverage": "Leverage",
+        "inverse": "Inverse",
+        "us_market": "US Market (US)",
+        "kr_market": "KR Market (KR)"
+    },
+    "etfTable": {
+        "assetInfo": "Asset Info",
+        "stats": "Key Stats",
+        "trend": "Price Trend",
+        "search": "Search ETFs (Symbol or Name)",
+        "filter": {
+            "market": "Market",
+            "direction": "Direction",
+            "leverage": "Leverage",
+            "theme": "Theme"
+        },
+        "columns": {
+            "symbol": "Symbol",
+            "name": "Name",
+            "price": "Price",
+            "yield": "Yield",
+            "ytd": "YTD"
+        }
+    },
+    "savings_calc": {
+        "title": "Savings Calculator",
+        "monthly_contribution": "Monthly Contribution",
+        "period": "Period",
+        "expected_return": "Expected Return",
+        "years": "Years",
+        "calculate": "Calculate",
+        "result_label": "Projected Balance"
+    },
+    "etf_page": {
+        "back": "Back to List",
+        "top_holdings": "Top Holdings",
+        "performance": "Performance Analysis",
+        "info": "Basic Info",
+        "loading": "Loading data...",
+        "current_price": "Price",
+        "ytd_return": "YTD Return",
+        "price_trend": "Price Trend",
+        "holdings": "Holdings",
+        "weight_desc": "Sorted by weight"
+    },
+    "common": {
+        "total": "Total",
+        "unit_ea": "items"
+    }
+}
