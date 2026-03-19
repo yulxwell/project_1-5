@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Helmet } from 'react-helmet-async';
-import MarketChart from '../components/charts/AdvancedTradingViewChart';
+import BeautifulChart from '../components/charts/BeautifulChart';
 import { db } from '../../firebase';
 import { collection, getDocs } from 'firebase/firestore';
 
@@ -21,20 +21,26 @@ interface IndexItem {
     net_institution?: number;
     basePrice?: string;
     ttBuyingPrice?: string;
+    history?: { time: number; value: number }[];
+    history_v2?: {
+        '1m'?: { time: number; value: number }[];
+        '1d'?: { time: number; value: number }[];
+        '1mo'?: { time: number; value: number }[];
+    };
 }
 
 const INDICES: IndexItem[] = [
-    { id: 'KOSPI', symbol: 'KRX:KOSPI', name: '코스피', nameEn: 'KOSPI', icon: '🇰🇷', category: 'KR', price: '2,583.27', change: '+15.42', changePercent: '+0.60%', isUp: true },
-    { id: 'KOSDAQ', symbol: 'KRX:KOSDAQ', name: '코스닥', nameEn: 'KOSDAQ', icon: '📈', category: 'KR', price: '845.21', change: '-2.15', changePercent: '-0.25%', isUp: false },
-    { id: 'KOSPI_FUT', symbol: 'KRX:101V06', name: '코스피 선물', nameEn: 'KOSPI Futures', icon: '⚡', category: 'KR', price: '342.15', change: '+0.45', changePercent: '+0.13%', isUp: true },
-    { id: 'NASDAQ', symbol: 'NASDAQ:IXIC', name: '나스닥', nameEn: 'NASDAQ', icon: '🇺🇸', category: 'US', price: '16,234.50', change: '+125.30', changePercent: '+0.78%', isUp: true },
+    { id: 'KOSPI', symbol: 'TVC:KOSPI', name: '코스피', nameEn: 'KOSPI', icon: '🇰🇷', category: 'KR', price: '2,583.27', change: '+15.42', changePercent: '+0.60%', isUp: true },
+    { id: 'KOSDAQ', symbol: 'TVC:KOSDAQ', name: '코스닥', nameEn: 'KOSDAQ', icon: '📈', category: 'KR', price: '845.21', change: '-2.15', changePercent: '-0.25%', isUp: false },
     { id: 'NASDAQ_FUT', symbol: 'CME_MINI:NQ1!', name: '나스닥 선물', nameEn: 'NASDAQ Futures', icon: '⚡', category: 'US', price: '18,245.25', change: '+45.50', changePercent: '+0.25%', isUp: true },
-    { id: 'SP500', symbol: 'SP:SPX', name: 'S&P 500', nameEn: 'S&P 500', icon: '🔬', category: 'US', price: '5,123.69', change: '+20.14', changePercent: '+0.39%', isUp: true },
-    { id: 'NIKKEI', symbol: 'INDEX:NKY', name: '니케이 225', nameEn: 'Nikkei 225', icon: '🇯🇵', category: 'GLOBAL', price: '38,562.10', change: '-120.40', changePercent: '-0.31%', isUp: false },
-    { id: 'GOLD', symbol: 'COMEX:GC1!', name: '금 선물', nameEn: 'Gold Futures', icon: '🟡', category: 'OTHER', price: '2,158.40', change: '+12.30', changePercent: '+0.57%', isUp: true },
-    { id: 'SILVER', symbol: 'COMEX:SI1!', name: '은 선물', nameEn: 'Silver Futures', icon: '⚪', category: 'OTHER', price: '24.85', change: '+0.15', changePercent: '+0.61%', isUp: true },
-    { id: 'WTI', symbol: 'CL1!', name: '원유선물', nameEn: 'WTI Crude Oil', icon: '🛢️', category: 'OTHER', price: '78.45', change: '+1.20', changePercent: '+1.55%', isUp: true },
+    { id: 'GOLD', symbol: 'TVC:GOLD', name: '금 선물', nameEn: 'Gold Futures', icon: '🟡', category: 'OTHER', price: '2,158.40', change: '+12.30', changePercent: '+0.57%', isUp: true },
+    { id: 'SILVER', symbol: 'TVC:SILVER', name: '은 선물', nameEn: 'Silver Futures', icon: '⚪', category: 'OTHER', price: '24.85', change: '+0.15', changePercent: '+0.61%', isUp: true },
     { id: 'USDKRW', symbol: 'FX_IDC:USDKRW', name: '원/달러 환율', nameEn: 'USD/KRW', icon: '💵', category: 'OTHER', price: '1,332.50', change: '-4.20', changePercent: '-0.31%', isUp: false, basePrice: '1,330.50' },
+    { id: 'NASDAQ', symbol: 'TVC:IXIC', name: '나스닥', nameEn: 'NASDAQ', icon: '🇺🇸', category: 'US', price: '16,234.50', change: '+125.30', changePercent: '+0.78%', isUp: true },
+    { id: 'SP500', symbol: 'TVC:SPX', name: 'S&P 500', nameEn: 'S&P 500', icon: '🔬', category: 'US', price: '5,123.69', change: '+20.14', changePercent: '+0.39%', isUp: true },
+    { id: 'NIKKEI', symbol: 'TVC:NI225', name: '니케이 225', nameEn: 'Nikkei 225', icon: '🇯🇵', category: 'GLOBAL', price: '38,562.10', change: '-120.40', changePercent: '-0.31%', isUp: false },
+    { id: 'KOSPI_FUT', symbol: 'KRX:101V06', name: '코스피 선물', nameEn: 'KOSPI Futures', icon: '⚡', category: 'KR', price: '342.15', change: '+0.45', changePercent: '+0.13%', isUp: true },
+    { id: 'WTI', symbol: 'TVC:USOIL', name: '원유선물', nameEn: 'WTI Crude Oil', icon: '🛢️', category: 'OTHER', price: '78.45', change: '+1.20', changePercent: '+1.55%', isUp: true },
     { id: 'BTC', symbol: 'BINANCE:BTCUSDT', name: '비트코인', nameEn: 'Bitcoin', icon: '₿', category: 'OTHER', price: '64,250.00', change: '+2,150.00', changePercent: '+3.46%', isUp: true },
 ];
 
@@ -44,8 +50,10 @@ export default function OverviewPage() {
     
     // Step 1: 상태 관리 (State) 추가
     // 초기 기본값(Default)은 KOSDAQ 차트가 보이도록 설정
-    const [selectedId, setSelectedId] = useState<string>('KOSDAQ');
-    const [selectedSymbol, setSelectedSymbol] = useState<string>('KRX:KOSDAQ');
+    const [selectedId, setSelectedId] = useState<string>('KOSPI');
+    const [selectedInterval, setSelectedInterval] = useState<'1m' | '1d' | '1mo'>('1m');
+    const [chartType, setChartType] = useState<'area' | 'candlestick'>('area');
+    const [selectedSymbol, setSelectedSymbol] = useState<string>('TVC:KOSPI');
     
     const [indicesData, setIndicesData] = useState<IndexItem[]>(INDICES);
     
@@ -54,7 +62,21 @@ export default function OverviewPage() {
         const fetchMarketIndices = async () => {
             try {
                 const querySnapshot = await getDocs(collection(db, 'market_indices'));
-                const marketData: Record<string, any> = {};
+                const marketData: Record<string, {
+                    price?: number;
+                    changeRate?: number;
+                    net_individual?: number;
+                    net_foreign?: number;
+                    net_institution?: number;
+                    basePrice?: string;
+                    ttBuyingPrice?: string;
+                    history?: { time: number; value: number }[];
+                    history_v2?: {
+                        '1m'?: { time: number; value: number }[];
+                        '1d'?: { time: number; value: number }[];
+                        '1mo'?: { time: number; value: number }[];
+                    };
+                }> = {};
                 querySnapshot.forEach((doc) => {
                     marketData[doc.id] = doc.data();
                 });
@@ -71,7 +93,9 @@ export default function OverviewPage() {
                             net_foreign: data.net_foreign,
                             net_institution: data.net_institution,
                             basePrice: data.basePrice,
-                            ttBuyingPrice: data.ttBuyingPrice
+                            ttBuyingPrice: data.ttBuyingPrice,
+                            history: data.history,
+                            history_v2: data.history_v2
                         };
                     }
                     return item;
@@ -135,6 +159,9 @@ export default function OverviewPage() {
                                                         : 'text-slate-800 dark:text-slate-200 group-hover:text-finance-primary dark:group-hover:text-finance-secondary'
                                                 }`}>
                                                     {isEn ? idx.nameEn : idx.name}
+                                                    <span className="ml-1 text-[9px] font-normal text-slate-400 opacity-60">
+                                                        {isEn ? '15m delayed' : '15분 지연'}
+                                                    </span>
                                                 </span>
                                                 <span className={`text-[10px] font-bold uppercase transition-colors mt-0.5 ${
                                                     selectedId === idx.id
@@ -216,9 +243,12 @@ export default function OverviewPage() {
                                             {selectedSymbol}
                                         </span>
                                     </div>
-                                    <p className="text-sm font-medium text-slate-500 dark:text-slate-400 pl-1">
-                                        {isEn ? 'Real-time interactive chart' : '실시간 인터랙티브 차트'}
-                                    </p>
+                                    <div className="flex items-baseline gap-2">
+                                        <p className="text-sm font-medium text-slate-500 dark:text-slate-400 pl-1">
+                                            {isEn ? 'Real-time interactive chart' : '실시간 인터랙티브 차트'}
+                                        </p>
+                                        <span className="text-[10px] text-slate-500 font-medium">15분 지연됨</span>
+                                    </div>
                                 </div>
                                 <div className="flex bg-slate-50 dark:bg-slate-800/40 px-5 py-3 rounded-2xl border border-gray-100 dark:border-gray-700/50 hidden md:flex items-center gap-4">
                                     <div className="relative flex h-3 w-3">
@@ -232,13 +262,59 @@ export default function OverviewPage() {
                                 </div>
                             </div>
 
-                            <div className="flex-1 rounded-[1.5rem] overflow-hidden border border-gray-100 dark:border-gray-800">
-                                {/* Step 3: 오른쪽 트레이딩뷰 위젯 업데이트 */}
-                                <MarketChart 
-                                    key={selectedSymbol}
-                                    symbol={selectedSymbol} 
-                                    indexName={isEn ? selectedIndex.nameEn : selectedIndex.name} 
-                                />
+                            <div className="flex items-center justify-between mb-6">
+                                <div className="flex items-baseline gap-3">
+                                    <h2 className="text-2xl font-bold text-slate-900 dark:text-white">{isEn ? selectedIndex.nameEn : selectedIndex.name}</h2>
+                                    <span className="text-xs text-slate-500">15분 지연됨</span>
+                                </div>
+                                <div className="flex bg-slate-800/50 p-1 rounded-lg border border-slate-700/50">
+                                    {(['area', 'candlestick'] as const).map((type) => (
+                                        <button
+                                            key={type}
+                                            onClick={() => setChartType(type)}
+                                            className={`px-3 py-1.5 rounded-md text-[10px] font-medium transition-all duration-200 ${
+                                                chartType === type 
+                                                ? 'bg-finance-primary text-white shadow-lg' 
+                                                : 'text-slate-400 hover:text-slate-200'
+                                            }`}
+                                        >
+                                            {type === 'area' ? '선' : '캔들'}
+                                        </button>
+                                    ))}
+                                    <div className="w-px h-4 bg-slate-700/50 mx-1 self-center" />
+                                    {(['1m', '1d', '1mo'] as const).map((interval) => (
+                                        <button
+                                            key={interval}
+                                            onClick={() => setSelectedInterval(interval)}
+                                            className={`px-4 py-1.5 rounded-md text-xs font-medium transition-all duration-200 ${
+                                                selectedInterval === interval 
+                                                ? 'bg-rose-500 text-white shadow-lg shadow-rose-500/20' 
+                                                : 'text-slate-400 hover:text-slate-200'
+                                            }`}
+                                        >
+                                            {interval === '1m' ? '분봉' : interval === '1d' ? '일봉' : '월봉'}
+                                        </button>
+                                    ))}
+                                </div>
+                            </div>
+
+                            <div className="flex-1 rounded-[1.5rem] overflow-hidden border border-gray-100 dark:border-gray-800 bg-white dark:bg-[#131722] p-4">
+                                {selectedIndex.history_v2 && selectedIndex.history_v2[selectedInterval] && selectedIndex.history_v2[selectedInterval]!.length > 0 ? (
+                                    <BeautifulChart 
+                                        data={selectedIndex.history_v2[selectedInterval] as any} 
+                                        height={500}
+                                        chartType={chartType}
+                                    />
+                                ) : selectedIndex.history && selectedIndex.history.length > 0 ? (
+                                    <BeautifulChart 
+                                        data={selectedIndex.history as any} 
+                                        height={500}
+                                    />
+                                ) : (
+                                    <div className="w-full h-full min-h-[500px] flex items-center justify-center text-slate-400">
+                                        {isEn ? 'Loading chart data...' : '차트 데이터를 불러오는 중...'}
+                                    </div>
+                                )}
                             </div>
                         </div>
                     </div>

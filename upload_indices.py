@@ -20,7 +20,11 @@ def upload_index_data(market_name, ticker_symbol, db_document_id, is_currency=Fa
     print(f"\n[{market_name}] 데이터 수집 시작...")
     try:
         ticker = yf.Ticker(ticker_symbol)
+        # 1. 일별 마지막 2일 데이터 (등락률 계산 및 현재가)
         hist = ticker.history(period="2d")
+        
+        # 2. 15분봉 데이터 (최근 5일, 차트용)
+        hist_15m = ticker.history(period="5d", interval="15m")
         
         if hist.empty:
             print(f"⚠️ {market_name} 지수 데이터를 가져오지 못했습니다.")
@@ -34,13 +38,54 @@ def upload_index_data(market_name, ticker_symbol, db_document_id, is_currency=Fa
             prev_close = float(hist["Close"].iloc[-2])
             change_rate = ((current_price - prev_close) / prev_close) * 100
         change_rate = round(change_rate, 2)
-        
-        # 파이어베이스 저장 데이터 스키마
+        # 5. Fetch historical data for different intervals
+        history_data_v2 = {}
+        intervals = {
+            '1m': {'period': '5d', 'interval': '15m'}, # '1m' is naming, actually 15m for delay
+            '1d': {'period': '1mo', 'interval': '1d'},
+            '1mo': {'period': 'max', 'interval': '1mo'}
+        }
+
+        for key, params in intervals.items():
+            try:
+                hist_interval = ticker.history(period=params['period'], interval=params['interval'])
+                if not hist_interval.empty:
+                    data_list = []
+                    for timestamp, row in hist_interval.iterrows():
+                        # Standardized OHLC format for Lightweight Charts
+                        data_point = {
+                            'time': int(timestamp.timestamp()),
+                            'open': float(row['Open']),
+                            'high': float(row['High']),
+                            'low': float(row['Low']),
+                            'close': float(row['Close']),
+                            'value': float(row['Close']) # Keep 'value' for Area charts
+                        }
+                        data_list.append(data_point)
+                    history_data_v2[key] = data_list
+            except Exception as e:
+                print(f"      ⚠️ [{db_document_id}] {key} 데이터 수집 중 오류: {e}")
+
+        # 15분봉 데이터 파싱 (Lightweight Charts 호환 포맷) - for backward compatibility
+        history_data_legacy = []
+        if not hist_15m.empty:
+            for idx, row in hist_15m.iterrows():
+                # Lightweight Charts는 timezone 영향 없는 Unix timestamp(초단위)를 사용
+                history_data_legacy.append({
+                    "time": int(idx.timestamp()),
+                    "value": round(float(row["Close"]), 2)
+                })
+
+        # Firestore에 저장할 데이터 준비
         doc_data = {
-            "symbol": db_document_id,
-            "price": round(current_price, 2),
-            "changeRate": change_rate,
-            "updatedAt": firestore.SERVER_TIMESTAMP
+            'symbol': db_document_id,
+            'name': market_name,
+            # 'market': market, # 'market' variable is not defined in this context. Removed to prevent error.
+            'price': float(current_price),
+            'changeRate': float(change_rate), # Using change_rate from original context
+            'history': history_data_legacy, # Default for backward compatibility
+            'history_v2': history_data_v2, # New structured format
+            'updatedAt': firestore.SERVER_TIMESTAMP
         }
 
         # KOSPI/KOSDAQ의 경우 가상 매매동향 데이터 추가

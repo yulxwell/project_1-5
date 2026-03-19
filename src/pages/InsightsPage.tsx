@@ -2,11 +2,7 @@ import { Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import { BLOG_POSTS } from '../data/blogPosts';
 
-interface InsightsPageProps {
-    onReadPost?: (id: string) => void;
-}
-
-export default function InsightsPage({ onReadPost }: InsightsPageProps) {
+export default function InsightsPage() {
     return (
         <div className="animate-fade-in text-left">
             <Helmet>

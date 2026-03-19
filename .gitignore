@@ -6,6 +6,16 @@ yarn-debug.log*
 yarn-error.log*
 pnpm-debug.log*
 lerna-debug.log*
+build_full_log.txt
+lint_output.txt
+git_full_log.txt
+log.txt
+stderr.txt
+*.tmp
+
+# Lint outputs
+lint_err.json
+lint_results.json
 
 node_modules
 dist

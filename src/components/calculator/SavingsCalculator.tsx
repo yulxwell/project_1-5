@@ -45,7 +45,7 @@ export default function SavingsCalculator() {
         };
     };
 
-    const { data: growthData, finalValue, totalPrincipal, totalInterest, taxAmount, afterTaxInterest } = calculateGrowth();
+    const { data: growthData, finalValue, totalPrincipal, taxAmount, afterTaxInterest } = calculateGrowth();
 
     const formatCurrency = (val: number) => {
         return i18n.language === 'ko'

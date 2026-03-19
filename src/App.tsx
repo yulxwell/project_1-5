@@ -22,9 +22,6 @@ export default function App() {
     navigate(market === 'US' ? '/us' : '/kr');
   };
 
-  const handleReadPost = (id: string) => {
-    navigate(`/insights/${id}`);
-  };
 
   return (
     <Layout>
@@ -67,7 +64,7 @@ export default function App() {
           <Route path="/market" element={<div className="animate-fade-in"><MarketIndex /></div>} />
           <Route path="/map" element={<EtfMapPage onSelectEtf={handleSelectMapEtf} />} />
           <Route path="/calc" element={<DividendPage />} />
-          <Route path="/insights" element={<InsightsPage onReadPost={handleReadPost} />} />
+          <Route path="/insights" element={<InsightsPage />} />
           <Route path="/insights/:id" element={<InsightDetailPage />} />
 
           {/* REDIRECTS */}

@@ -40,7 +40,6 @@ export default function DividendReinvestmentCalculator() {
 
             // 3. 배당금 발생 (세후)
             const monthlyDividend = totalSharesValue * monthlyDivYield * (1 - TAX_RATE);
-            const baseDividend = baseSharesValue * monthlyDivYield * (1 - TAX_RATE);
             cumulativeDividends += monthlyDividend;
 
             // 4. 재투자 여부에 따른 처리

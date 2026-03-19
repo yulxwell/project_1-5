@@ -42,7 +42,7 @@ export default function DepositCalculator() {
         };
     };
 
-    const { data: growthData, finalValue, totalInterest, taxAmount, afterTaxInterest } = calculateGrowth();
+    const { data: growthData, finalValue, taxAmount, afterTaxInterest } = calculateGrowth();
 
     const formatCurrency = (val: number) => {
         return i18n.language === 'ko'
